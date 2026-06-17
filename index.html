@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172a3a" />
+  <title>Portal de Gestão e Crescimento — Clínica Rozy Alencar</title>
+  <style>
+    :root{
+      --navy:#172a3a;--navy2:#223f55;--gold:#b99354;--gold2:#d8c08d;
+      --rose:#c9858e;--cream:#f7f1e8;--paper:#fffdf9;--ink:#25313a;--muted:#6e7880;
+      --line:#e6ddd1;--green:#4f7c62;--yellow:#b4822d;--red:#a95858;--blue:#4b738f;
+      --shadow:0 14px 40px rgba(22,42,58,.10);--radius:18px;--sidebar:250px;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:var(--sidebar) 1fr}
+    .sidebar{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,var(--navy),#10212e);color:#fff;padding:24px 16px;display:flex;flex-direction:column;z-index:20}
+    .brand{display:flex;align-items:center;gap:12px;padding:0 8px 22px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--rose));font-weight:900;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+    .brand small{display:block;color:rgba(255,255,255,.67);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.brand strong{display:block;font-size:14px;line-height:1.25;margin-top:3px}
+    .nav{display:grid;gap:5px;margin-top:20px}.nav button{width:100%;border:0;background:transparent;color:rgba(255,255,255,.75);padding:11px 12px;border-radius:12px;text-align:left;font-weight:700;display:flex;align-items:center;gap:10px}.nav button:hover,.nav button.active{background:rgba(255,255,255,.11);color:#fff}.nav .ico{width:23px;text-align:center}
+    .sidebar-foot{margin-top:auto;padding:14px 10px 0;color:rgba(255,255,255,.55);font-size:11px;line-height:1.45}.sidebar-foot b{color:var(--gold2)}
+    main{min-width:0}.topbar{position:sticky;top:0;z-index:15;background:rgba(247,241,232,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(185,147,84,.18);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .top-title h1{font-size:18px;margin:0}.top-title p{margin:3px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.menu-toggle{display:none}
+    .btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:9px 12px;font-weight:800;font-size:12px;box-shadow:0 3px 10px rgba(22,42,58,.04)}.btn:hover{transform:translateY(-1px)}.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}.btn.danger{color:var(--red)}
+    .content{padding:24px;max-width:1500px;margin:0 auto}.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}.page-head h2{margin:0;font-size:28px;letter-spacing:-.04em}.page-head p{margin:6px 0 0;color:var(--muted);max-width:760px;line-height:1.5}.badge{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 10px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--muted)}
+    .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .card{background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}.card h3{margin:0 0 6px;font-size:16px}.card .sub{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.45}.card.soft{box-shadow:none;background:rgba(255,255,255,.62)}.card.navy{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}.card.navy .sub,.card.navy .muted{color:rgba(255,255,255,.68)}
+    .kpi{position:relative;overflow:hidden;min-height:126px}.kpi::after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;right:-32px;bottom:-38px;background:rgba(185,147,84,.13)}.kpi-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.kpi-value{display:block;font-size:28px;font-weight:900;letter-spacing:-.045em;margin:10px 0 5px}.kpi-note{font-size:11px;color:var(--muted)}
+    .status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:900}.status.green{background:#e6f1ea;color:var(--green)}.status.yellow{background:#f8efd9;color:var(--yellow)}.status.red{background:#f7e5e4;color:var(--red)}.status.blue{background:#e6eff4;color:var(--blue)}
+    .progress{height:10px;border-radius:999px;background:#ece6dd;overflow:hidden}.progress>span{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--rose));width:0;transition:width .35s ease}.progress.navy>span{background:linear-gradient(90deg,#6f99b5,#c7dbe7)}
+    .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}.hero-main{padding:28px;background:linear-gradient(135deg,var(--navy),#294f68);border-radius:24px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero-main::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-90px;bottom:-150px;background:rgba(216,192,141,.16)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold2);font-weight:900}.hero-main h2{font-size:36px;line-height:1.02;letter-spacing:-.055em;margin:12px 0;max-width:720px}.hero-main p{max-width:740px;color:rgba(255,255,255,.72);line-height:1.6;margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.hero-actions .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}.hero-actions .btn.gold{background:var(--gold);border-color:var(--gold)}
+    .goal-ring{display:grid;place-items:center;min-height:100%;text-align:center}.ring{--p:0;position:relative;width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.12) 0)}.ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--navy)}.ring div{position:relative}.ring strong{display:block;font-size:31px}.ring span{font-size:11px;color:rgba(255,255,255,.65)}
+    .form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field label{display:block;font-size:11px;font-weight:900;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px 11px;color:var(--ink);outline:none}.field textarea{min-height:92px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(185,147,84,.12)}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}th,td{padding:11px 12px;border-bottom:1px solid #eee7de;text-align:left;font-size:12px;vertical-align:middle}th{background:#f6f0e8;color:var(--muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase;position:sticky;top:0}tr:last-child td{border-bottom:0}td input,td select{width:100%;min-width:90px;border:1px solid #e7ded3;border-radius:9px;padding:8px;background:#fff}.num{text-align:right}.center{text-align:center}.strong{font-weight:900}.muted{color:var(--muted)}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}.section-title h3{margin:0;font-size:18px}.section-title p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .month-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.month-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;overflow:hidden}.month-step.current{border:2px solid var(--gold)}.month-step .month{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.month-step .goal{font-size:25px;font-weight:900;margin:7px 0}.month-step .realized{font-size:11px;color:var(--muted)}.month-step .bar{height:7px;background:#eee8df;border-radius:999px;overflow:hidden;margin-top:12px}.month-step .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--navy2),var(--gold));width:0}
+    .funnel{display:grid;gap:8px;max-width:730px;margin:0 auto}.funnel-row{margin:0 auto;text-align:center;padding:13px;border-radius:11px;background:#edf1f3;border:1px solid #dce4e8;font-weight:900}.funnel-row:nth-child(1){width:100%}.funnel-row:nth-child(2){width:84%}.funnel-row:nth-child(3){width:68%}.funnel-row:nth-child(4){width:52%;background:#f5ead7;border-color:#ead7b7}.funnel-row small{display:block;font-weight:600;color:var(--muted);margin-top:3px}
+    .check-list{display:grid;gap:8px}.check-row{display:grid;grid-template-columns:1fr 150px 1.2fr;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.check-row label{font-size:12px;font-weight:700}.check-row select,.check-row input{border:1px solid var(--line);border-radius:9px;padding:8px;width:100%}
+    .task-list{display:grid;gap:9px}.task{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}.task input{margin-top:3px}.task.done .task-text{text-decoration:line-through;color:var(--muted)}.task small{color:var(--muted)}
+    .callout{padding:14px 16px;border-left:4px solid var(--gold);background:#fbf5e9;border-radius:0 12px 12px 0;font-size:12px;line-height:1.55}.callout strong{color:var(--navy)}
+    .decision{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff}.decision h4{margin:0 0 8px}.decision p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+    .toast{position:fixed;right:20px;bottom:20px;background:var(--navy);color:#fff;padding:12px 15px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;font-weight:800;transform:translateY(120px);opacity:0;transition:.3s;z-index:50}.toast.show{transform:translateY(0);opacity:1}
+    .print-only{display:none}.small{font-size:11px}.spacer{height:8px}.right{text-align:right}.nowrap{white-space:nowrap}
+    @media(max-width:1180px){.g5{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:900px){.app{display:block}.sidebar{position:fixed;left:-270px;width:250px;transition:.25s}.sidebar.open{left:0}.menu-toggle{display:inline-flex}.topbar{padding:12px 14px}.content{padding:16px}.hero{grid-template-columns:1fr}.g3,.g2{grid-template-columns:1fr}.month-steps{grid-template-columns:repeat(2,1fr)}.page-head{align-items:flex-start;flex-direction:column}.top-title p{display:none}}
+    @media(max-width:600px){.g5,.g4,.form-grid,.month-steps{grid-template-columns:1fr}.hero-main{padding:22px}.hero-main h2{font-size:29px}.check-row{grid-template-columns:1fr}.top-actions .hide-mobile{display:none}.page-head h2{font-size:24px}.content{padding:12px}.card{padding:14px}}
+    @media print{.sidebar,.topbar,.no-print{display:none!important}.app{display:block}.content{padding:0}.page{display:none!important}.page.active{display:block!important}.card,.hero-main{box-shadow:none;break-inside:avoid}.print-only{display:block}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">RA</div><div><small>Portal de Gestão</small><strong>Clínica Rozy Alencar</strong></div></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="hoje"><span class="ico">⌂</span>Central de comando</button>
+      <button data-page="metas"><span class="ico">◎</span>Metas e carro-chefe</button>
+      <button data-page="operacao"><span class="ico">✓</span>Operação e POPs</button>
+      <button data-page="comercial"><span class="ico">↗</span>Comercial</button>
+      <button data-page="financeiro"><span class="ico">R$</span>Financeiro</button>
+      <button data-page="marketing"><span class="ico">◉</span>Marketing e alcance</button>
+      <button data-page="reuniao"><span class="ico">▦</span>Reunião semanal</button>
+      <button data-page="historico"><span class="ico">≡</span>Histórico e dados</button>
+    </nav>
+    <div class="sidebar-foot"><b>Executar. Medir. Crescer.</b><br>Os dados ficam salvos neste navegador. Exporte um backup regularmente.</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px"><button class="btn menu-toggle" id="menuToggle">☰</button><div class="top-title"><h1 id="pageTitle">Central de comando</h1><p id="todayLabel"></p></div></div>
+      <div class="top-actions">
+        <span class="badge hide-mobile" id="saveState">● Dados locais</span>
+        <button class="btn hide-mobile" id="exportBtn">Exportar</button>
+        <button class="btn primary" id="saveBtn">Salvar</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- CENTRAL -->
+      <section class="page active" id="page-hoje">
+        <div class="hero">
+          <div class="hero-main">
+            <div class="eyebrow">Objetivo estratégico • Setembro de 2026</div>
+            <h2>Chegar a R$ 60 mil com margem, padrão e clareza.</h2>
+            <p>O portal conecta metas, procedimentos prioritários, conteúdo, vendas, finanças e execução dos POPs. O foco não é apenas movimentar caixa. É fazer dinheiro ficar.</p>
+            <div class="hero-actions"><button class="btn gold" data-go="metas">Revisar metas</button><button class="btn" data-go="comercial">Registrar o dia</button><button class="btn" data-go="reuniao">Abrir reunião</button></div>
+          </div>
+          <div class="card navy goal-ring">
+            <div class="ring" id="goalRing"><div><strong id="ringPct">0%</strong><span>da meta do mês</span></div></div>
+            <div><strong id="dashMonthGoal">R$ 35.000</strong><div class="muted small">Meta do mês selecionado</div></div>
+          </div>
+        </div>
+
+        <div class="grid g5">
+          <div class="card kpi"><div class="kpi-label">Faturado no mês</div><span class="kpi-value" id="dashRealized">R$ 0</span><div class="kpi-note" id="dashGap">Faltam R$ 35.000</div></div>
+          <div class="card kpi"><div class="kpi-label">Ritmo projetado</div><span class="kpi-value" id="dashProjection">R$ 0</span><div id="dashRhythm" class="status red">Abaixo do ritmo</div></div>
+          <div class="card kpi"><div class="kpi-label">Meta diária restante</div><span class="kpi-value" id="dashDailyNeed">R$ 0</span><div class="kpi-note" id="dashDaysLeft">— dias úteis restantes</div></div>
+          <div class="card kpi"><div class="kpi-label">Conversão geral</div><span class="kpi-value" id="dashConversion">0%</span><div class="kpi-note">Vendas ÷ leads</div></div>
+          <div class="card kpi"><div class="kpi-label">Execução dos POPs</div><span class="kpi-value" id="dashPop">0%</span><div class="kpi-note" id="dashPopLabel">Processo não avaliado</div></div>
+        </div>
+
+        <div class="section-title"><div><h3>Escada de crescimento</h3><p>Metas planejadas até setembro de 2026.</p></div><button class="btn" data-go="metas">Editar</button></div>
+        <div class="month-steps" id="dashMonthSteps"></div>
+
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card"><h3>O que precisa acontecer agora</h3><p class="sub">O sistema usa a meta, o ticket e as taxas do funil para transformar desejo em volume de execução.</p><div id="actionDiagnosis" class="callout">Preencha o faturamento realizado e as taxas do funil.</div><div class="grid g3" style="margin-top:12px"><div class="decision"><h4 id="needSales">0 vendas</h4><p>necessárias para a meta</p></div><div class="decision"><h4 id="needAppointments">0 avaliações</h4><p>necessárias no funil</p></div><div class="decision"><h4 id="needLeads">0 leads</h4><p>necessários no funil</p></div></div></div>
+          <div class="card"><h3>Alertas de gestão</h3><p class="sub">O painel aponta desvios que exigem decisão.</p><div class="task-list" id="alertsList"></div></div>
+        </div>
+      </section>
+
+      <!-- METAS -->
+      <section class="page" id="page-metas">
+        <div class="page-head"><div><h2>Metas e procedimentos carro-chefe</h2><p>Edite a escada mensal. Ao mudar um valor, o portal recalcula metas diárias, vendas, avaliações, agendamentos e leads necessários.</p></div><span class="badge">Objetivo final: R$ 60 mil em setembro</span></div>
+
+        <div class="card">
+          <div class="section-title" style="margin-top:0"><div><h3>Escada mensal editável</h3><p>A meta planejada preserva o plano original. A revisada permite ajustes sem apagar a história.</p></div><button class="btn gold" id="addMonthBtn">Adicionar mês</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Mês</th><th>Meta planejada</th><th>Meta revisada</th><th>Realizado</th><th>Dias úteis</th><th>Alcançado</th><th></th></tr></thead><tbody id="goalsTable"></tbody></table></div>
+        </div>
+
+        <div class="grid g4" style="margin-top:16px">
+          <div class="card"><div class="field"><label>Mês analisado</label><select id="activeMonth"></select></div></div>
+          <div class="card"><div class="kpi-label">Meta efetiva</div><span class="kpi-value" id="goalEffective">R$ 0</span><div class="kpi-note">Revisada, quando informada</div></div>
+          <div class="card"><div class="kpi-label">Meta semanal média</div><span class="kpi-value" id="goalWeekly">R$ 0</span><div class="kpi-note">Meta ÷ semanas equivalentes</div></div>
+          <div class="card"><div class="kpi-label">Meta diária média</div><span class="kpi-value" id="goalDaily">R$ 0</span><div class="kpi-note">Meta ÷ dias úteis</div></div>
+        </div>
+
+        <div class="section-title"><div><h3>Procedimentos prioritários</h3><p>Defina o mix de vendas que sustentará a meta do mês.</p></div><button class="btn" id="addProcedureBtn">+ Procedimento</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Categoria</th><th>Procedimento</th><th>Preço</th><th>Custo direto</th><th>Meta vendas</th><th>Vendas feitas</th><th>Receita potencial</th><th>Lucro potencial</th><th></th></tr></thead><tbody id="proceduresTable"></tbody><tfoot><tr><td colspan="6" class="strong">Total do mix</td><td class="strong" id="mixRevenue">R$ 0</td><td class="strong" id="mixProfit">R$ 0</td><td></td></tr></tfoot></table></div>
+        <div id="mixWarning" class="callout" style="margin-top:12px">Defina os procedimentos para comparar o mix com a meta.</div>
+
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card"><h3>Premissas do funil</h3><p class="sub">Use as taxas reais. Enquanto não houver histórico, comece com uma hipótese e revise semanalmente.</p><div class="form-grid">
+            <div class="field"><label>Ticket médio desejado</label><input id="avgTicket" type="number" min="0" step="0.01"></div>
+            <div class="field"><label>Lead → agendamento (%)</label><input id="rateBooking" type="number" min="1" max="100" step="0.1"></div>
+            <div class="field"><label>Comparecimento (%)</label><input id="rateShow" type="number" min="1" max="100" step="0.1"></div>
+            <div class="field"><label>Fechamento após avaliação (%)</label><input id="rateClose" type="number" min="1" max="100" step="0.1"></div>
+          </div></div>
+          <div class="card"><h3>Funil necessário para a meta</h3><p class="sub">Cálculo automático baseado nas premissas acima.</p><div class="funnel"><div class="funnel-row" id="funnelLeads">0 leads<small>topo do funil</small></div><div class="funnel-row" id="funnelBookings">0 agendamentos<small>conversas que avançam</small></div><div class="funnel-row" id="funnelShows">0 avaliações<small>comparecimentos</small></div><div class="funnel-row" id="funnelSales">0 vendas<small>fechamentos necessários</small></div></div></div>
+        </div>
+      </section>
+
+      <!-- OPERAÇÃO -->
+      <section class="page" id="page-operacao">
+        <div class="page-head"><div><h2>Operação e POPs</h2><p>O processo define o padrão. O checklist mostra se o padrão saiu do papel.</p></div><div class="field" style="min-width:220px"><label>Visualizar função</label><select id="roleSelect"><option value="todos">Todos</option><option value="rozy">Rozy — CEO/Técnica</option><option value="celiane">Celiane — Comercial</option><option value="laysa">Laysa — Atendimento/Marketing</option><option value="denylson">Denylson — Financeiro</option></select></div></div>
+        <div class="grid g3">
+          <div class="card"><div class="kpi-label">Nota do POP</div><span class="kpi-value" id="popScore">0%</span><div class="progress"><span id="popBar"></span></div></div>
+          <div class="card"><div class="kpi-label">Tarefas concluídas</div><span class="kpi-value" id="taskDone">0/0</span><div class="kpi-note">Rotina do dia</div></div>
+          <div class="card"><div class="kpi-label">Responsável pelo registro</div><div class="field" style="margin-top:10px"><input id="popResponsible" placeholder="Nome da pessoa"></div></div>
+        </div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card"><h3>Minhas tarefas de hoje</h3><p class="sub">Filtradas pela função selecionada.</p><div class="task-list" id="dailyTasks"></div></div>
+          <div class="card"><h3>Checklist de cumprimento</h3><p class="sub">Sim = 1 ponto, Parcial = 0,5, Não = 0. “N/A” não entra na conta.</p><div class="check-list" id="popChecklist"></div></div>
+        </div>
+        <div class="card" style="margin-top:16px"><h3>Registro de falha e ação corretiva</h3><p class="sub">A cobrança deixa de ser pessoal quando a falha vira dado, decisão e prazo.</p><div class="form-grid"><div class="field"><label>Processo</label><input id="issueProcess"></div><div class="field"><label>O que aconteceu</label><input id="issueWhat"></div><div class="field"><label>Ação corretiva</label><input id="issueAction"></div><div class="field"><label>Responsável e prazo</label><input id="issueOwner"></div></div></div>
+      </section>
+
+      <!-- COMERCIAL -->
+      <section class="page" id="page-comercial">
+        <div class="page-head"><div><h2>Comercial</h2><p>Registre o movimento diário. O painel calcula onde o funil está vazando.</p></div><div class="field"><label>Data do registro</label><input id="logDate" type="date"></div></div>
+        <div class="card"><div class="form-grid">
+          <div class="field"><label>Leads recebidos</label><input id="leads" type="number" min="0"></div><div class="field"><label>Respondidos em até 3 min</label><input id="fastReplies" type="number" min="0"></div><div class="field"><label>Agendamentos</label><input id="bookings" type="number" min="0"></div><div class="field"><label>Comparecimentos</label><input id="shows" type="number" min="0"></div>
+          <div class="field"><label>Fechamentos</label><input id="sales" type="number" min="0"></div><div class="field"><label>Não fecharam</label><input id="lost" type="number" min="0"></div><div class="field"><label>Follow-ups</label><input id="followups" type="number" min="0"></div><div class="field"><label>Tempo médio resposta (min)</label><input id="responseTime" type="number" min="0" step="0.1"></div>
+        </div></div>
+        <div class="grid g4" style="margin-top:16px"><div class="card"><div class="kpi-label">Lead → agendamento</div><span class="kpi-value" id="kBooking">0%</span></div><div class="card"><div class="kpi-label">Comparecimento</div><span class="kpi-value" id="kShow">0%</span></div><div class="card"><div class="kpi-label">Pós-avaliação</div><span class="kpi-value" id="kClose">0%</span></div><div class="card"><div class="kpi-label">Conversão geral</div><span class="kpi-value" id="kOverall">0%</span></div></div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card"><h3>Origem dos leads</h3><div class="table-wrap"><table><thead><tr><th>Origem</th><th>Quantidade</th></tr></thead><tbody id="sourcesTable"></tbody></table></div></div>
+          <div class="card"><h3>Motivos de não conversão</h3><div class="table-wrap"><table><thead><tr><th>Motivo</th><th>Quantidade</th></tr></thead><tbody id="lossTable"></tbody></table></div><div class="callout" style="margin-top:10px"><strong>Quando ouvir “vou pensar”:</strong> pergunte se a dúvida está no valor, procedimento, resultado ou momento.</div></div>
+        </div>
+        <div class="card" style="margin-top:16px"><h3>Salvar registro do dia</h3><p class="sub">O histórico diário alimenta a reunião semanal.</p><div class="form-grid"><div class="field"><label>Procedimento foco do dia</label><input id="dailyFocus"></div><div class="field"><label>Observação comercial</label><input id="commercialNote"></div><div></div><div style="display:flex;align-items:end"><button class="btn gold" id="saveDailyLog">Adicionar ao histórico</button></div></div></div>
+      </section>
+
+      <!-- FINANCEIRO -->
+      <section class="page" id="page-financeiro">
+        <div class="page-head"><div><h2>Financeiro</h2><p>Faturamento mostra venda. Caixa mostra entrada. Lucro mostra o que ficou.</p></div><span class="badge">Nunca confunda movimento com margem</span></div>
+        <div class="card"><div class="form-grid">
+          <div class="field"><label>Faturamento vendido no dia</label><input id="revenueSold" type="number" min="0" step="0.01"></div><div class="field"><label>Valor recebido</label><input id="cashReceived" type="number" min="0" step="0.01"></div><div class="field"><label>Valor a receber</label><input id="receivable" type="number" min="0" step="0.01"></div><div class="field"><label>Descontos</label><input id="discounts" type="number" min="0" step="0.01"></div>
+          <div class="field"><label>Taxas de cartão</label><input id="cardFees" type="number" min="0" step="0.01"></div><div class="field"><label>Custos diretos</label><input id="directCosts" type="number" min="0" step="0.01"></div><div class="field"><label>Comissões</label><input id="commissions" type="number" min="0" step="0.01"></div><div class="field"><label>Outras perdas/custos</label><input id="otherCosts" type="number" min="0" step="0.01"></div>
+        </div></div>
+        <div class="grid g4" style="margin-top:16px"><div class="card"><div class="kpi-label">Lucro bruto estimado</div><span class="kpi-value" id="grossProfit">R$ 0</span></div><div class="card"><div class="kpi-label">Margem estimada</div><span class="kpi-value" id="profitMargin">0%</span></div><div class="card"><div class="kpi-label">Perdas comerciais</div><span class="kpi-value" id="commercialLosses">R$ 0</span><div class="kpi-note">Descontos + taxas</div></div><div class="card"><div class="kpi-label">Conversão em caixa</div><span class="kpi-value" id="cashRate">0%</span><div class="kpi-note">Recebido ÷ vendido</div></div></div>
+        <div class="card" style="margin-top:16px"><h3>Fechamento financeiro do registro</h3><div class="form-grid"><div class="field"><label>Procedimento com maior receita</label><input id="topRevenueProcedure"></div><div class="field"><label>Procedimento com maior margem</label><input id="topMarginProcedure"></div><div class="field"><label>Ponto de atenção</label><input id="financialNote"></div><div style="display:flex;align-items:end"><button class="btn gold" id="syncRevenueBtn">Somar vendido ao mês selecionado</button></div></div></div>
+      </section>
+
+      <!-- MARKETING -->
+      <section class="page" id="page-marketing">
+        <div class="page-head"><div><h2>Marketing e alcance</h2><p>Alcance é atenção. O indicador só amadurece quando vira conversa, agendamento e venda.</p></div><span class="badge">Atenção → Interesse → Lead → Venda</span></div>
+        <div class="card"><div class="form-grid"><div class="field"><label>Conteúdos publicados</label><input id="contentPosts" type="number" min="0"></div><div class="field"><label>Stories publicados</label><input id="stories" type="number" min="0"></div><div class="field"><label>Alcance total</label><input id="reach" type="number" min="0"></div><div class="field"><label>Visitas ao perfil</label><input id="profileVisits" type="number" min="0"></div><div class="field"><label>Cliques no WhatsApp</label><input id="whatsappClicks" type="number" min="0"></div><div class="field"><label>DMs recebidas</label><input id="dms" type="number" min="0"></div><div class="field"><label>Leads atribuídos ao conteúdo</label><input id="contentLeads" type="number" min="0"></div><div class="field"><label>Vendas atribuídas ao conteúdo</label><input id="contentSales" type="number" min="0"></div></div></div>
+        <div class="grid g4" style="margin-top:16px"><div class="card"><div class="kpi-label">Alcance → visita</div><span class="kpi-value" id="reachVisitRate">0%</span></div><div class="card"><div class="kpi-label">Visita → WhatsApp</div><span class="kpi-value" id="visitClickRate">0%</span></div><div class="card"><div class="kpi-label">Clique → lead</div><span class="kpi-value" id="clickLeadRate">0%</span></div><div class="card"><div class="kpi-label">Lead de conteúdo → venda</div><span class="kpi-value" id="contentSaleRate">0%</span></div></div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card"><h3>Campanha da semana</h3><div class="form-grid"><div class="field"><label>Procedimento foco</label><input id="campaignProcedure"></div><div class="field"><label>Oferta/condição</label><input id="campaignOffer"></div><div class="field"><label>Responsável pelo conteúdo</label><input id="contentOwner" value="Laysa"></div><div class="field"><label>Responsável pelo WhatsApp</label><input id="salesOwner" value="Celiane"></div></div></div>
+          <div class="card"><h3>Quatro pilares de conteúdo</h3><div class="task-list"><div class="task"><span>1</span><div><b>Dor</b><br><small>Nomear o incômodo real.</small></div></div><div class="task"><span>2</span><div><b>Desejo</b><br><small>Mostrar a transformação desejada.</small></div></div><div class="task"><span>3</span><div><b>Autoridade</b><br><small>Explicar por que o protocolo faz sentido.</small></div></div><div class="task"><span>4</span><div><b>Prova</b><br><small>Resultado, bastidor e depoimento.</small></div></div></div></div>
+        </div>
+      </section>
+
+      <!-- REUNIÃO -->
+      <section class="page" id="page-reuniao">
+        <div class="page-head"><div><h2>Reunião semanal de indicadores</h2><p>Uma reunião curta: resultado, gargalo, decisão, responsável e prazo.</p></div><button class="btn" onclick="window.print()">Imprimir reunião</button></div>
+        <div class="grid g4"><div class="card"><div class="kpi-label">Meta do mês</div><span class="kpi-value" id="meetingGoal">R$ 0</span></div><div class="card"><div class="kpi-label">Realizado</div><span class="kpi-value" id="meetingRealized">R$ 0</span></div><div class="card"><div class="kpi-label">Diferença</div><span class="kpi-value" id="meetingGap">R$ 0</span></div><div class="card"><div class="kpi-label">Status</div><div id="meetingStatus" class="status red" style="margin-top:14px">Abaixo do ritmo</div></div></div>
+        <div class="grid g3" style="margin-top:16px">
+          <div class="card"><h3>1. O que aconteceu?</h3><div class="field"><textarea id="meetingFacts" placeholder="Resultados e fatos da semana."></textarea></div></div>
+          <div class="card"><h3>2. Onde travou?</h3><div class="field"><textarea id="meetingBottleneck" placeholder="Gargalo principal: alcance, lead, agenda, comparecimento, fechamento, margem ou processo."></textarea></div></div>
+          <div class="card"><h3>3. O que vamos fazer?</h3><div class="field"><textarea id="meetingDecision" placeholder="Decisão objetiva para a próxima semana."></textarea></div></div>
+        </div>
+        <div class="card" style="margin-top:16px"><div class="section-title" style="margin-top:0"><div><h3>Plano de ação</h3><p>Sem responsável e prazo, decisão é só conversa arrumada.</p></div><button class="btn" id="addActionBtn">+ Ação</button></div><div class="table-wrap"><table><thead><tr><th>Problema</th><th>Ação</th><th>Responsável</th><th>Prazo</th><th>Indicador</th><th>Status</th><th></th></tr></thead><tbody id="actionsTable"></tbody></table></div></div>
+        <div class="card" style="margin-top:16px"><h3>Resumo automático para leitura</h3><p id="meetingSummary" class="sub" style="font-size:13px;line-height:1.65"></p></div>
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section class="page" id="page-historico">
+        <div class="page-head"><div><h2>Histórico e segurança dos dados</h2><p>Consulte registros diários, exporte backup ou importe dados em outro aparelho.</p></div><div class="top-actions"><button class="btn" id="importBtn">Importar JSON</button><button class="btn" id="exportBtn2">Exportar JSON</button><button class="btn danger" id="resetBtn">Limpar tudo</button></div></div>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <div class="card"><h3>Registros diários</h3><div class="table-wrap"><table><thead><tr><th>Data</th><th>Leads</th><th>Agendamentos</th><th>Comparecimentos</th><th>Vendas</th><th>Faturamento</th><th>Foco</th><th></th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+        <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Limitação atual</h3><p class="sub">Este arquivo usa armazenamento local. Os dados salvos no celular não aparecem automaticamente no computador. Para uso simultâneo da equipe, a próxima etapa é conectar uma base online.</p></div><div class="card"><h3>Prática recomendada</h3><p class="sub">Exporte um arquivo JSON no fechamento semanal. Ele funciona como backup e pode ser importado novamente no portal.</p></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast">Dados salvos.</div>
+
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'rozy-gestao-crescimento-v3';
+  const PT = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+  const fmtMoney = n => PT.format(Number(n)||0);
+  const pct = (a,b) => b>0 ? (a/b*100) : 0;
+  const num = id => Number(document.getElementById(id)?.value)||0;
+  const val = id => document.getElementById(id)?.value ?? '';
+  const set = (id,v) => {const e=document.getElementById(id);if(e)e.textContent=v};
+  const ceil = n => Math.ceil(Number(n)||0);
+  const esc = s => String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const isoToday = () => new Date().toISOString().slice(0,10);
+  const monthLabel = key => {const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())};
+  const businessDays = (year,month) => {let n=0,d=new Date(year,month-1,1);while(d.getMonth()===month-1){const w=d.getDay();if(w!==0&&w!==6)n++;d.setDate(d.getDate()+1)}return n};
+  const elapsedBusinessDays = (key) => {const [y,m]=key.split('-').map(Number),now=new Date();if(now<new Date(y,m-1,1))return 0;if(now>new Date(y,m,0))return businessDays(y,m);let n=0,d=new Date(y,m-1,1);while(d<=now && d.getMonth()===m-1){if(d.getDay()!==0&&d.getDay()!==6)n++;d.setDate(d.getDate()+1)}return n};
+
+  const defaults = {
+    activeMonth:'2026-06',
+    goals:[
+      {key:'2026-06',planned:35000,revised:0,realized:0,days:22},
+      {key:'2026-07',planned:40000,revised:0,realized:0,days:23},
+      {key:'2026-08',planned:50000,revised:0,realized:0,days:21},
+      {key:'2026-09',planned:60000,revised:0,realized:0,days:22}
+    ],
+    procedures:[
+      {category:'Premium',name:'Procedimento carro-chefe 1',price:2000,cost:500,targetQty:8,soldQty:0},
+      {category:'Estratégico',name:'Procedimento carro-chefe 2',price:1500,cost:400,targetQty:8,soldQty:0},
+      {category:'Recorrência',name:'Procedimento de recorrência',price:700,cost:180,targetQty:10,soldQty:0}
+    ],
+    funnel:{avgTicket:1500,rateBooking:30,rateShow:70,rateClose:40},
+    inputs:{},pop:{},tasks:{},actions:[{problem:'',action:'',owner:'',deadline:'',indicator:'',status:'Pendente'}],history:[]
+  };
+  let state = load();
+  function load(){try{const raw=localStorage.getItem(STORAGE_KEY);return raw?deepMerge(structuredClone(defaults),JSON.parse(raw)):structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
+  function deepMerge(base,extra){if(!extra)return base;Object.keys(extra).forEach(k=>{if(extra[k]&&typeof extra[k]==='object'&&!Array.isArray(extra[k])&&base[k]&&typeof base[k]==='object'&&!Array.isArray(base[k]))base[k]=deepMerge(base[k],extra[k]);else base[k]=extra[k]});return base}
+  function save(show=true){captureInputs();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));if(show)toast('Dados salvos neste navegador.');document.getElementById('saveState').textContent='● Salvo agora'}
+  function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+  const trackedIds = ['logDate','leads','fastReplies','bookings','shows','sales','lost','followups','responseTime','dailyFocus','commercialNote','revenueSold','cashReceived','receivable','discounts','cardFees','directCosts','commissions','otherCosts','topRevenueProcedure','topMarginProcedure','financialNote','contentPosts','stories','reach','profileVisits','whatsappClicks','dms','contentLeads','contentSales','campaignProcedure','campaignOffer','contentOwner','salesOwner','roleSelect','popResponsible','issueProcess','issueWhat','issueAction','issueOwner','meetingFacts','meetingBottleneck','meetingDecision'];
+  function captureInputs(){trackedIds.forEach(id=>{const e=document.getElementById(id);if(e)state.inputs[id]=e.value});state.funnel={avgTicket:num('avgTicket'),rateBooking:num('rateBooking'),rateShow:num('rateShow'),rateClose:num('rateClose')}}
+  function restoreInputs(){trackedIds.forEach(id=>{const e=document.getElementById(id);if(e&&state.inputs[id]!==undefined)e.value=state.inputs[id]});if(!document.getElementById('logDate').value)document.getElementById('logDate').value=isoToday();Object.entries(state.funnel).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v})}
+
+  function effectiveGoal(g){return Number(g.revised)>0?Number(g.revised):Number(g.planned)||0}
+  function currentGoal(){return state.goals.find(g=>g.key===state.activeMonth)||state.goals[0]}
+
+  function renderGoals(){
+    const body=document.getElementById('goalsTable');body.innerHTML=state.goals.map((g,i)=>{const eff=effectiveGoal(g),p=Math.min(100,pct(g.realized,eff));return `<tr><td><input data-g="key" data-i="${i}" type="month" value="${esc(g.key)}"></td><td><input data-g="planned" data-i="${i}" type="number" min="0" step="100" value="${g.planned}"></td><td><input data-g="revised" data-i="${i}" type="number" min="0" step="100" value="${g.revised||0}"></td><td><input data-g="realized" data-i="${i}" type="number" min="0" step="100" value="${g.realized||0}"></td><td><input data-g="days" data-i="${i}" type="number" min="1" value="${g.days||22}"></td><td><b>${p.toFixed(1)}%</b><div class="progress" style="margin-top:5px"><span style="width:${p}%"></span></div></td><td><button class="btn danger" data-del-goal="${i}">×</button></td></tr>`}).join('');
+    const sel=document.getElementById('activeMonth');sel.innerHTML=state.goals.map(g=>`<option value="${esc(g.key)}" ${g.key===state.activeMonth?'selected':''}>${monthLabel(g.key)}</option>`).join('');
+    document.querySelectorAll('[data-g]').forEach(e=>e.onchange=()=>{const i=+e.dataset.i,k=e.dataset.g;state.goals[i][k]=k==='key'?e.value:Number(e.value)||0;if(k==='key'&&state.activeMonth!==e.value&&i===0&&false){}state.goals.sort((a,b)=>a.key.localeCompare(b.key));renderAll()});
+    document.querySelectorAll('[data-del-goal]').forEach(b=>b.onclick=()=>{if(state.goals.length<=1)return toast('Mantenha pelo menos um mês.');state.goals.splice(+b.dataset.delGoal,1);if(!state.goals.some(g=>g.key===state.activeMonth))state.activeMonth=state.goals[0].key;renderAll()});
+  }
+
+  function renderMonthSteps(){
+    const nowKey=new Date().toISOString().slice(0,7);const html=state.goals.slice().sort((a,b)=>a.key.localeCompare(b.key)).map(g=>{const eff=effectiveGoal(g),p=Math.min(100,pct(g.realized,eff));return `<div class="month-step ${g.key===state.activeMonth?'current':''}"><div class="month">${monthLabel(g.key)}</div><div class="goal">${fmtMoney(eff)}</div><div class="realized">Realizado: ${fmtMoney(g.realized)} • ${p.toFixed(1)}%</div><div class="bar"><span style="width:${p}%"></span></div>${g.key===nowKey?'<span class="status blue" style="margin-top:10px">Mês atual</span>':''}</div>`}).join('');
+    document.getElementById('dashMonthSteps').innerHTML=html;
+  }
+
+  function renderProcedures(){
+    const body=document.getElementById('proceduresTable');body.innerHTML=state.procedures.map((p,i)=>`<tr><td><select data-p="category" data-i="${i}"><option ${p.category==='Premium'?'selected':''}>Premium</option><option ${p.category==='Estratégico'?'selected':''}>Estratégico</option><option ${p.category==='Recorrência'?'selected':''}>Recorrência</option><option ${p.category==='Entrada'?'selected':''}>Entrada</option><option ${p.category==='Complementar'?'selected':''}>Complementar</option></select></td><td><input data-p="name" data-i="${i}" value="${esc(p.name)}"></td><td><input data-p="price" data-i="${i}" type="number" min="0" step="10" value="${p.price}"></td><td><input data-p="cost" data-i="${i}" type="number" min="0" step="10" value="${p.cost}"></td><td><input data-p="targetQty" data-i="${i}" type="number" min="0" value="${p.targetQty}"></td><td><input data-p="soldQty" data-i="${i}" type="number" min="0" value="${p.soldQty}"></td><td class="strong">${fmtMoney(p.price*p.targetQty)}</td><td class="strong">${fmtMoney((p.price-p.cost)*p.targetQty)}</td><td><button class="btn danger" data-del-proc="${i}">×</button></td></tr>`).join('');
+    document.querySelectorAll('[data-p]').forEach(e=>e.onchange=()=>{const i=+e.dataset.i,k=e.dataset.p;state.procedures[i][k]=(k==='name'||k==='category')?e.value:Number(e.value)||0;renderProcedures();calculate()});
+    document.querySelectorAll('[data-del-proc]').forEach(b=>b.onclick=()=>{state.procedures.splice(+b.dataset.delProc,1);renderProcedures();calculate()});
+  }
+
+  const taskDefs=[
+    {id:'agenda',role:['laysa','celiane'],text:'Conferir agenda, confirmações e avaliações do dia.'},{id:'whatsapp',role:['laysa','celiane'],text:'Responder WhatsApp e registrar todos os novos leads.'},{id:'follow',role:['celiane'],text:'Executar follow-ups previstos para hoje.'},{id:'content',role:['laysa'],text:'Publicar e acompanhar o conteúdo do procedimento foco.'},{id:'rooms',role:['rozy','laysa'],text:'Conferir salas antes e depois dos atendimentos.'},{id:'records',role:['rozy','celiane'],text:'Atualizar resultado das avaliações e procedimentos vendidos.'},{id:'prices',role:['celiane','denylson'],text:'Conferir preços, descontos e taxas antes do fechamento.'},{id:'cash',role:['denylson'],text:'Registrar vendido, recebido, taxas e custos do dia.'},{id:'critical',role:['rozy','denylson'],text:'Revisar pendências e casos críticos da operação.'},{id:'leadership',role:['rozy'],text:'Acompanhar indicadores e comunicar prioridades à equipe.'}
+  ];
+  const popDefs=[
+    'WhatsApp respondido no tempo definido','Todos os leads registrados','Pacientes agendados confirmados','Pacientes presenciais cadastrados','Status dos pacientes atualizados','Avaliações com resultado registrado','Não fechamentos inseridos no follow-up','Pós-atendimento realizado','Valores conferidos antes da venda','Taxas e descontos considerados','Sala conferida antes do atendimento','Sala organizada após o atendimento','Discrição preservada na recepção','Pendências anotadas','Casos críticos comunicados à liderança'
+  ];
+  function renderTasks(){const role=val('roleSelect')||'todos';const list=taskDefs.filter(t=>role==='todos'||t.role.includes(role));document.getElementById('dailyTasks').innerHTML=list.map(t=>`<label class="task ${state.tasks[t.id]?'done':''}"><input type="checkbox" data-task="${t.id}" ${state.tasks[t.id]?'checked':''}><span class="task-text">${t.text}<br><small>${t.role.join(' • ')}</small></span><span>${state.tasks[t.id]?'✓':''}</span></label>`).join('');document.querySelectorAll('[data-task]').forEach(c=>c.onchange=()=>{state.tasks[c.dataset.task]=c.checked;renderTasks();calculatePop()});const done=list.filter(t=>state.tasks[t.id]).length;set('taskDone',`${done}/${list.length}`)}
+  function renderPop(){document.getElementById('popChecklist').innerHTML=popDefs.map((text,i)=>{const x=state.pop[i]||{status:'',obs:''};return `<div class="check-row"><label>${text}</label><select data-pop-status="${i}"><option value="" ${!x.status?'selected':''}>Selecione</option><option value="sim" ${x.status==='sim'?'selected':''}>Sim</option><option value="parcial" ${x.status==='parcial'?'selected':''}>Parcial</option><option value="nao" ${x.status==='nao'?'selected':''}>Não</option><option value="na" ${x.status==='na'?'selected':''}>N/A</option></select><input data-pop-obs="${i}" value="${esc(x.obs)}" placeholder="Observação"></div>`}).join('');document.querySelectorAll('[data-pop-status]').forEach(e=>e.onchange=()=>{const i=e.dataset.popStatus;state.pop[i]=state.pop[i]||{};state.pop[i].status=e.value;calculatePop()});document.querySelectorAll('[data-pop-obs]').forEach(e=>e.oninput=()=>{const i=e.dataset.popObs;state.pop[i]=state.pop[i]||{};state.pop[i].obs=e.value})}
+  function calculatePop(){let points=0,possible=0;popDefs.forEach((_,i)=>{const s=state.pop[i]?.status;if(s==='na'||!s)return;possible++;if(s==='sim')points+=1;if(s==='parcial')points+=.5});const score=possible?pct(points,possible):0;set('popScore',`${Math.round(score)}%`);set('dashPop',`${Math.round(score)}%`);document.getElementById('popBar').style.width=`${Math.min(100,score)}%`;set('dashPopLabel',score>=90?'Excelente':score>=75?'Bom, com ajustes':score>=60?'Atenção':'Processo não seguido');return score}
+
+  const sources=['Instagram','WhatsApp direto','Indicação','Tráfego pago','Cliente antigo','Fachada/presencial','Outros'];
+  const losses=['Achou caro','Disse que vai pensar','Sem dinheiro no momento','Não respondeu mais','Queria apenas informação','Não viu valor suficiente','Não compareceu','Fechou com concorrente','Sem perfil para o procedimento','Outro'];
+  function renderMiniTables(){document.getElementById('sourcesTable').innerHTML=sources.map((x,i)=>`<tr><td>${x}</td><td><input type="number" min="0" data-src="${i}" value="${state.inputs['src'+i]||0}"></td></tr>`).join('');document.getElementById('lossTable').innerHTML=losses.map((x,i)=>`<tr><td>${x}</td><td><input type="number" min="0" data-loss="${i}" value="${state.inputs['loss'+i]||0}"></td></tr>`).join('');document.querySelectorAll('[data-src]').forEach(e=>e.oninput=()=>state.inputs['src'+e.dataset.src]=e.value);document.querySelectorAll('[data-loss]').forEach(e=>e.oninput=()=>state.inputs['loss'+e.dataset.loss]=e.value)}
+
+  function renderActions(){document.getElementById('actionsTable').innerHTML=state.actions.map((a,i)=>`<tr><td><input data-a="problem" data-i="${i}" value="${esc(a.problem)}"></td><td><input data-a="action" data-i="${i}" value="${esc(a.action)}"></td><td><input data-a="owner" data-i="${i}" value="${esc(a.owner)}"></td><td><input data-a="deadline" data-i="${i}" type="date" value="${esc(a.deadline)}"></td><td><input data-a="indicator" data-i="${i}" value="${esc(a.indicator)}"></td><td><select data-a="status" data-i="${i}"><option ${a.status==='Pendente'?'selected':''}>Pendente</option><option ${a.status==='Em andamento'?'selected':''}>Em andamento</option><option ${a.status==='Concluída'?'selected':''}>Concluída</option></select></td><td><button class="btn danger" data-del-action="${i}">×</button></td></tr>`).join('');document.querySelectorAll('[data-a]').forEach(e=>e.oninput=()=>state.actions[+e.dataset.i][e.dataset.a]=e.value);document.querySelectorAll('[data-del-action]').forEach(b=>b.onclick=()=>{state.actions.splice(+b.dataset.delAction,1);renderActions()})}
+  function renderHistory(){document.getElementById('historyTable').innerHTML=state.history.length?state.history.slice().sort((a,b)=>b.date.localeCompare(a.date)).map((h,i)=>`<tr><td>${new Date(h.date+'T12:00:00').toLocaleDateString('pt-BR')}</td><td>${h.leads}</td><td>${h.bookings}</td><td>${h.shows}</td><td>${h.sales}</td><td>${fmtMoney(h.revenue)}</td><td>${esc(h.focus)}</td><td><button class="btn danger" data-del-history="${i}">×</button></td></tr>`).join(''):`<tr><td colspan="8" class="center muted">Nenhum registro diário salvo.</td></tr>`;document.querySelectorAll('[data-del-history]').forEach(b=>b.onclick=()=>{const sorted=state.history.slice().sort((a,b)=>b.date.localeCompare(a.date));const item=sorted[+b.dataset.delHistory];state.history=state.history.filter(x=>x!==item);renderHistory();save(false)})}
+
+  function calculate(){
+    captureInputs();const g=currentGoal();if(!g)return;const goal=effectiveGoal(g),real=Number(g.realized)||0,days=Number(g.days)||22,elapsed=Math.min(days,elapsedBusinessDays(g.key)),remainingDays=Math.max(0,days-elapsed),gap=Math.max(0,goal-real),progress=pct(real,goal),expected=days?goal*(elapsed/days):0,projection=elapsed?real/elapsed*days:0;
+    set('dashMonthGoal',fmtMoney(goal));set('dashRealized',fmtMoney(real));set('dashGap',gap>0?`Faltam ${fmtMoney(gap)}`:'Meta alcançada');set('dashProjection',fmtMoney(projection));set('dashDailyNeed',fmtMoney(remainingDays?gap/remainingDays:gap));set('dashDaysLeft',`${remainingDays} dias úteis restantes`);set('ringPct',`${Math.min(999,progress).toFixed(1)}%`);document.getElementById('goalRing').style.setProperty('--p',Math.min(100,progress));
+    let rhythm='Abaixo do ritmo',cls='red';if(real>=goal){rhythm='Meta alcançada';cls='green'}else if(real>=expected*.95){rhythm='Dentro do ritmo';cls='yellow'}document.getElementById('dashRhythm').className=`status ${cls}`;set('dashRhythm',rhythm);
+    set('goalEffective',fmtMoney(goal));set('goalWeekly',fmtMoney(goal/(days/5)));set('goalDaily',fmtMoney(goal/days));
+    const avg=Math.max(1,num('avgTicket')), rb=Math.max(.01,num('rateBooking')/100),rs=Math.max(.01,num('rateShow')/100),rc=Math.max(.01,num('rateClose')/100);const salesNeed=ceil(gap/avg),showsNeed=ceil(salesNeed/rc),bookingsNeed=ceil(showsNeed/rs),leadsNeed=ceil(bookingsNeed/rb);
+    set('funnelSales',`${salesNeed} vendas`);set('funnelShows',`${showsNeed} avaliações`);set('funnelBookings',`${bookingsNeed} agendamentos`);set('funnelLeads',`${leadsNeed} leads`);set('needSales',`${salesNeed} vendas`);set('needAppointments',`${showsNeed} avaliações`);set('needLeads',`${leadsNeed} leads`);
+    document.getElementById('actionDiagnosis').innerHTML=gap?`Para alcançar <strong>${fmtMoney(goal)}</strong>, faltam <strong>${fmtMoney(gap)}</strong>. Com ticket médio de <strong>${fmtMoney(avg)}</strong>, o plano pede aproximadamente <strong>${salesNeed} vendas</strong>, <strong>${showsNeed} avaliações</strong> e <strong>${leadsNeed} leads</strong>.`:`<strong>Meta alcançada.</strong> Agora o desafio é proteger margem, qualidade e recorrência.`;
+    const leads=num('leads'),bookings=num('bookings'),shows=num('shows'),sales=num('sales');const rBook=pct(bookings,leads),rShow=pct(shows,bookings),rClose=pct(sales,shows),rOverall=pct(sales,leads);set('kBooking',`${rBook.toFixed(1)}%`);set('kShow',`${rShow.toFixed(1)}%`);set('kClose',`${rClose.toFixed(1)}%`);set('kOverall',`${rOverall.toFixed(1)}%`);set('dashConversion',`${rOverall.toFixed(1)}%`);
+    const sold=num('revenueSold'),received=num('cashReceived'),loss=num('discounts')+num('cardFees'),profit=received-num('discounts')-num('cardFees')-num('directCosts')-num('commissions')-num('otherCosts');set('grossProfit',fmtMoney(profit));set('profitMargin',`${pct(profit,received||sold).toFixed(1)}%`);set('commercialLosses',fmtMoney(loss));set('cashRate',`${pct(received,sold).toFixed(1)}%`);
+    set('reachVisitRate',`${pct(num('profileVisits'),num('reach')).toFixed(1)}%`);set('visitClickRate',`${pct(num('whatsappClicks'),num('profileVisits')).toFixed(1)}%`);set('clickLeadRate',`${pct(num('contentLeads'),num('whatsappClicks')).toFixed(1)}%`);set('contentSaleRate',`${pct(num('contentSales'),num('contentLeads')).toFixed(1)}%`);
+    const mixRev=state.procedures.reduce((s,p)=>s+p.price*p.targetQty,0),mixProfit=state.procedures.reduce((s,p)=>s+(p.price-p.cost)*p.targetQty,0);set('mixRevenue',fmtMoney(mixRev));set('mixProfit',fmtMoney(mixProfit));document.getElementById('mixWarning').innerHTML=mixRev>=goal?`O mix planejado gera <strong>${fmtMoney(mixRev)}</strong> e cobre a meta em <strong>${(mixRev/goal*100).toFixed(1)}%</strong>. Lucro potencial antes das despesas fixas: <strong>${fmtMoney(mixProfit)}</strong>.`:`O mix planejado gera <strong>${fmtMoney(mixRev)}</strong>. Ainda faltam <strong>${fmtMoney(goal-mixRev)}</strong> para cobrir a meta mensal. Ajuste preço, quantidade ou composição.`;
+    set('meetingGoal',fmtMoney(goal));set('meetingRealized',fmtMoney(real));set('meetingGap',fmtMoney(goal-real));document.getElementById('meetingStatus').className=`status ${cls}`;set('meetingStatus',rhythm);set('meetingSummary',`No mês de ${monthLabel(g.key)}, a meta efetiva é ${fmtMoney(goal)}. O realizado é ${fmtMoney(real)}, equivalente a ${progress.toFixed(1)}%. Faltam ${fmtMoney(gap)}. Mantidas as premissas atuais, são necessárias aproximadamente ${salesNeed} vendas, ${showsNeed} avaliações e ${leadsNeed} leads. A conversão geral registrada no dia está em ${rOverall.toFixed(1)}%.`);
+    renderAlerts({gap,rhythm,remainingDays,rBook,rShow,rClose,profit});calculatePop();renderMonthSteps();
+  }
+  function renderAlerts(x){const alerts=[];if(x.gap>0&&x.remainingDays===0)alerts.push(['red','O período terminou e a meta ainda possui diferença.']);if(x.gap>0&&x.rhythm==='Abaixo do ritmo')alerts.push(['red','O faturamento está abaixo do ritmo esperado.']);if(num('leads')>0&&x.rBook<num('rateBooking'))alerts.push(['yellow','A conversão de lead em agendamento está abaixo da premissa.']);if(num('bookings')>0&&x.rShow<num('rateShow'))alerts.push(['yellow','O comparecimento está abaixo da meta do funil.']);if(num('shows')>0&&x.rClose<num('rateClose'))alerts.push(['yellow','A conversão após avaliação precisa de ajuste.']);if(num('cashReceived')>0&&x.profit<0)alerts.push(['red','O lucro estimado está negativo. Revise custos, taxas e descontos.']);if(!alerts.length)alerts.push(['green','Nenhum alerta crítico com os dados atuais.']);document.getElementById('alertsList').innerHTML=alerts.map(a=>`<div class="task"><span class="status ${a[0]}">!</span><div class="task-text">${a[1]}</div></div>`).join('')}
+
+  function renderAll(){renderGoals();renderProcedures();renderMonthSteps();renderTasks();renderPop();renderMiniTables();renderActions();renderHistory();calculate()}
+
+  function setupEvents(){
+    document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+    document.getElementById('menuToggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('saveBtn').onclick=()=>save();document.getElementById('exportBtn').onclick=exportData;document.getElementById('exportBtn2').onclick=exportData;
+    document.getElementById('activeMonth').onchange=e=>{state.activeMonth=e.target.value;renderAll();save(false)};
+    document.getElementById('addMonthBtn').onclick=()=>{const last=state.goals.slice().sort((a,b)=>a.key.localeCompare(b.key)).at(-1);let [y,m]=last.key.split('-').map(Number);m++;if(m>12){m=1;y++}const key=`${y}-${String(m).padStart(2,'0')}`;state.goals.push({key,planned:0,revised:0,realized:0,days:businessDays(y,m)});state.activeMonth=key;renderAll()};
+    document.getElementById('addProcedureBtn').onclick=()=>{state.procedures.push({category:'Complementar',name:'Novo procedimento',price:0,cost:0,targetQty:0,soldQty:0});renderProcedures();calculate()};
+    document.getElementById('addActionBtn').onclick=()=>{state.actions.push({problem:'',action:'',owner:'',deadline:'',indicator:'',status:'Pendente'});renderActions()};
+    document.getElementById('roleSelect').onchange=()=>{renderTasks();calculate()};
+    document.getElementById('saveDailyLog').onclick=()=>{const date=val('logDate')||isoToday();state.history.push({date,leads:num('leads'),bookings:num('bookings'),shows:num('shows'),sales:num('sales'),revenue:num('revenueSold'),focus:val('dailyFocus'),note:val('commercialNote')});renderHistory();save();toast('Registro diário adicionado ao histórico.')};
+    document.getElementById('syncRevenueBtn').onclick=()=>{const g=currentGoal();g.realized=(Number(g.realized)||0)+num('revenueSold');renderAll();save();toast('Faturamento do dia somado ao mês selecionado.')};
+    document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=importData;
+    document.getElementById('resetBtn').onclick=()=>{if(confirm('Isso apagará os dados salvos neste navegador. Continuar?')){localStorage.removeItem(STORAGE_KEY);state=structuredClone(defaults);restoreInputs();renderAll();save(false);toast('Portal restaurado para os dados iniciais.')}};
+    document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{calculate();document.getElementById('saveState').textContent='● Alterações não salvas'}));
+    window.addEventListener('beforeunload',()=>save(false));
+  }
+  function go(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${name}`));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const titles={hoje:'Central de comando',metas:'Metas e carro-chefe',operacao:'Operação e POPs',comercial:'Comercial',financeiro:'Financeiro',marketing:'Marketing e alcance',reuniao:'Reunião semanal',historico:'Histórico e dados'};set('pageTitle',titles[name]||'Portal');document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+  function exportData(){save(false);const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`backup-portal-rozy-${isoToday()}.json`;a.click();URL.revokeObjectURL(a.href);toast('Backup exportado.')}
+  function importData(ev){const file=ev.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{state=deepMerge(structuredClone(defaults),JSON.parse(r.result));restoreInputs();renderAll();save(false);toast('Dados importados com sucesso.')}catch(e){alert('Arquivo inválido.')}};r.readAsText(file)}
+
+  document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  restoreInputs();renderAll();setupEvents();calculate();
+})();
+</script>
+</body>
+</html>
